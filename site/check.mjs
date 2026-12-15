@@ -46,7 +46,10 @@ assert.match(navActions, /viewBox="-1 -1 18 18"/, 'GitHub logo should have breat
 assert.match(navActions, /class="social-link discord-link"/, 'Discord header link is missing');
 assert.match(navActions, /class="discord-label">Discord<\/span>/, 'Discord needs a visible desktop label');
 assert.match(navActions, /<svg width="24" height="24" viewBox="0 0 24 24"/, 'Discord glyph needs explicit dimensions even if CSS is stale');
-assert.match(html, /site\/styles\.css\?v=20261117-mobile-hero/, 'Current stylesheet version must be requested');
+assert.match(html, /site\/styles\.css\?v=20261215-calsans/, 'Current stylesheet version must be requested');
+assert.match(html, /assets\/fonts\/CalSansVF\.woff2/, 'Cal Sans variable font should be preloaded');
+assert.match(css, /font-family:\s*"Cal Sans"/, 'Cal Sans @font-face must be declared');
+assert.match(css, /font-optical-sizing:\s*auto/, 'Cal Sans optical sizing should be enabled');
 assert.match(css, /\.discord-link \{[^}]*display: inline-flex/, 'Discord header call-to-action needs visible desktop presentation');
 assert.match(navActions, /aria-label="Join Lokal Music on Discord"/, 'Discord icon needs an accessible label');
 assert.ok(navActions.includes('https://discord.com/invite/8bUGWChwpG'), 'Header must use the app Discord invite');
