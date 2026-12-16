@@ -275,10 +275,11 @@ h2 { font: 700 clamp(40px,5.1vw,73px)/1.14 var(--display); letter-spacing: -.075
 .download-heading { margin-bottom: 43px; position: relative }
 .download-heading h2 { font-size: clamp(45px,5.4vw,76px); }
 .download-heading p { color: #adc0af; font-size: 15px; margin: 24px 0 0 }
-.download-switcher { display: flex; gap: 7px; border-bottom: 1px solid var(--line-strong); width: fit-content; max-width: 100%; }
-.download-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: #7f9b8c; font-weight: 700; font-size: 13px; padding: 15px 23px; cursor: pointer; transition: color .3s,border-color .3s }
+.download-switcher { display: flex; flex-wrap: wrap; gap: 7px; border-bottom: 1px solid var(--line-strong); width: fit-content; max-width: 100%; }
+.download-tab { display: inline-flex; align-items: center; gap: 7px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: #7f9b8c; font-weight: 700; font-size: 13px; padding: 15px 23px; cursor: pointer; transition: color .3s,border-color .3s }
 .download-tab:hover { color: white }
 .download-tab.is-active { color: var(--mint); border-color: var(--mint) }
+.tab-badge { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: rgba(171,255,198,.12); color: var(--mint); border: 1px solid rgba(171,255,198,.28) }
 .download-panels { padding: 26px 0 52px; min-height: 270px }
 .release-line { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; color: #a3b8aa; letter-spacing: .045em; margin-bottom: 23px }
 .release-line .release-dot { width: 6px; height: 6px; flex: 0 0 6px; box-shadow: 0 0 0 3px rgba(171,255,198,.09) }

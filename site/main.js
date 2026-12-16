@@ -17,7 +17,7 @@ function selectFromGroup(buttons, target, attribute, update) {
 }
 
 const platformButtons = Array.from(doc.querySelectorAll('[data-platform]'));
-const platformNames = ['desktop', 'android', 'ios'];
+const platformNames = ['desktop', 'rust', 'android', 'ios'];
 function choosePlatform(platform) {
   if (!platformNames.includes(platform)) return;
   selectFromGroup(platformButtons, platform, 'data-platform', (key) => {
@@ -161,6 +161,7 @@ if (hero && heroArt && finePointer.matches && !reducedMotion.matches) {
 // so the website continues downloading the newest builds without manual version edits.
 const releases = [
   { key: 'desktop', owner: 'lokal-music', repo: 'desktop', tag: 'desktop' },
+  { key: 'rust', owner: 'lokal-music', repo: 'desktop', tag: 'rust', allowPrerelease: true },
   { key: 'android', owner: 'lokal-music', repo: 'mobile', tag: 'android' },
   { key: 'ios', owner: 'lokal-music', repo: 'mobile', tag: 'ios' }
 ];
@@ -170,17 +171,22 @@ const assetMatches = {
   'mac-arm': (name) => /^Lokal-.+-arm64\.dmg$/i.test(name),
   'mac-intel': (name) => /^Lokal-(?!.*arm64).+\.dmg$/i.test(name),
   linux: (name) => /^Lokal-(?!.*arm64).+\.AppImage$/i.test(name),
+  'rust-win': (name) => /^Lokal-Rust-.+-windows-x64\.zip$/i.test(name),
+  'rust-mac-arm': (name) => /^Lokal-Rust-.+-macos-arm64\.zip$/i.test(name),
+  'rust-mac-intel': (name) => /^Lokal-Rust-.+-macos-x64\.zip$/i.test(name),
+  'rust-linux': (name) => /^Lokal-Rust-.+-linux-x64\.tar\.gz$/i.test(name),
   android: (name) => /^Lokal-.+-arm64\.apk$/i.test(name),
   ios: (name) => /^Lokal\.ipa$/i.test(name)
 };
 const releaseAssetKeys = {
   desktop: ['win', 'mac-arm', 'mac-intel', 'linux'],
+  rust: ['rust-win', 'rust-mac-arm', 'rust-mac-intel', 'rust-linux'],
   android: ['android'],
   ios: ['ios']
 };
 
 function applyRelease(release, config) {
-  if (!release || release.draft || release.prerelease) return;
+  if (!release || release.draft || (release.prerelease && !config.allowPrerelease)) return;
   const label = doc.querySelector('[data-release-label="' + config.key + '"]');
   if (label && typeof release.name === 'string') {
     const cleaned = release.name.trim().slice(0, 65);
