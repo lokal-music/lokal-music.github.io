@@ -280,6 +280,7 @@
               <button type="button" class="download-tab" data-platform="rust" aria-pressed="false">Lokal Rust <span class="tab-badge">Preview</span></button>
               <button type="button" class="download-tab" data-platform="android" aria-pressed="false">Android</button>
               <button type="button" class="download-tab" data-platform="ios" aria-pressed="false">iOS</button>
+              <button type="button" class="download-tab" data-platform="native-mobile" aria-pressed="false">Mobile Native <span class="tab-badge">Preview</span></button>
             </div>
             <div class="download-panels" aria-live="polite">
               <div class="download-panel" id="download-desktop">
@@ -293,7 +294,7 @@
                 <a class="release-secondary" href="https://github.com/lokal-music/desktop/releases/tag/desktop" target="_blank" rel="noopener noreferrer">All desktop builds, including ARM64 and DEB packages <span aria-hidden="true">↗</span></a>
               </div>
               <div class="download-panel" id="download-rust" hidden>
-                <div class="release-line"><span class="release-dot"></span> <span data-release-label="rust">Lokal Rust 1.0.0</span> <span class="release-divider">/</span> Native Rust + GPUI preview · Side-by-side with Electron</div>
+                <div class="release-line"><span class="release-dot"></span> <span data-release-label="rust">Lokal Rust 1.1.0</span> <span class="release-divider">/</span> Native Rust + GPUI preview · Side-by-side with Electron</div>
                 <div class="download-options">
                   <a class="download-option" data-asset="rust-win" href="https://github.com/lokal-music/desktop/releases/tag/rust" target="_blank" rel="noopener noreferrer"><span class="download-option-icon">⊞</span><span><b>Windows</b><small>Portable ZIP · x64</small></span><span class="download-option-arrow">↗</span></a>
                   <a class="download-option" data-asset="rust-mac-arm" href="https://github.com/lokal-music/desktop/releases/tag/rust" target="_blank" rel="noopener noreferrer"><span class="download-option-icon apple-icon">●</span><span><b>macOS</b><small>Apple Silicon · App ZIP</small></span><span class="download-option-arrow">↗</span></a>
@@ -318,6 +319,15 @@
                 </div>
                 <p class="download-help">Installation on iPhone or iPad requires a compatible sideloading tool, such as AltStore or SideStore. The IPA is not an App Store download.</p>
                 <a class="release-secondary" href="https://github.com/lokal-music/mobile/blob/main/docs/IOS_STORE_UPDATES.md" target="_blank" rel="noopener noreferrer">iPhone installation and update guide <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="download-panel" id="download-native-mobile" hidden>
+                <div class="release-line"><span class="release-dot"></span> <span data-release-label="native-mobile">Lokal Native 1.1.0</span> <span class="release-divider">/</span> Shared Rust Core · Jetpack Compose &amp; SwiftUI · Side-by-side</div>
+                <div class="download-options">
+                  <a class="download-option" data-asset="native-android" href="https://github.com/lokal-music/mobile/releases/tag/native" target="_blank" rel="noopener noreferrer"><span class="download-option-icon">◈</span><span><b>Android Native</b><small>Kotlin + Compose + Rust · ARM64 APK</small></span><span class="download-option-arrow">↗</span></a>
+                  <a class="download-option" data-asset="native-ios" href="https://github.com/lokal-music/mobile/releases/tag/native" target="_blank" rel="noopener noreferrer"><span class="download-option-icon apple-icon">●</span><span><b>iOS Native</b><small>SwiftUI + Rust · Unsigned IPA (AltStore / SideStore)</small></span><span class="download-option-arrow">↗</span></a>
+                </div>
+                <p class="download-help">Installs side-by-side alongside the stable Flutter app with its own app ID, and pairs natively with Lokal Rust Desktop via Lokal Link v2 for real-time remote control and playback handoff.</p>
+                <a class="release-secondary" href="https://github.com/lokal-music/mobile/releases/tag/native" target="_blank" rel="noopener noreferrer">Lokal Native release notes, architecture &amp; checksums <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <div class="download-footer"><span>OPEN SOURCE. MADE FOR MUSIC.</span><span>BUILT WITH CARE, NOT SUBSCRIPTIONS.</span></div>
