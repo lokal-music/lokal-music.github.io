@@ -15,7 +15,7 @@ assert.match(html, /rel="canonical"/, 'Canonical URL is missing');
 assert.match(html, /id="main"/, 'Skip link target is missing');
 assert.match(html, /aria-label="Primary navigation"/, 'Accessible navigation is missing');
 
-for (const id of ['experience','features','platforms','about','download','download-desktop','download-rust','download-android','download-ios','download-native-mobile','showcase-desktop','showcase-mobile']) {
+for (const id of ['experience','features','platforms','about','download','download-desktop','download-rust','download-android','download-ios','showcase-desktop','showcase-mobile']) {
   assert.ok(html.includes('id="' + id + '"'), 'Missing section: ' + id);
 }
 for (const fragment of html.matchAll(/href="#([^"]+)"/g)) {
@@ -28,16 +28,14 @@ for (const [_, source] of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) {
 for (const image of html.match(/<img\b[^>]*>/g) || []) {
   assert.match(image, /\balt="/, 'Image is missing an alt attribute');
 }
-for (const key of ['desktop','rust','android','ios','native-mobile']) {
+for (const key of ['desktop','rust','android','ios']) {
   assert.ok(html.includes('data-platform="' + key + '"'), 'Platform tab missing: ' + key);
   assert.ok(js.includes("key: '" + key + "'"), 'Release lookup missing: ' + key);
 }
 for (const link of [
   'https://github.com/lokal-music/desktop/releases/tag/desktop',
   'https://github.com/lokal-music/desktop/releases/tag/rust',
-  'https://github.com/lokal-music/mobile/releases/tag/android',
-  'https://github.com/lokal-music/mobile/releases/tag/ios',
-  'https://github.com/lokal-music/mobile/releases/tag/native'
+  'https://github.com/lokal-music/mobile/releases/tag/mobile'
 ]) {
   assert.ok(html.includes(link), 'Stable fallback missing: ' + link);
 }

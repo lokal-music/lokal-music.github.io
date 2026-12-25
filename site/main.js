@@ -17,7 +17,7 @@ function selectFromGroup(buttons, target, attribute, update) {
 }
 
 const platformButtons = Array.from(doc.querySelectorAll('[data-platform]'));
-const platformNames = ['desktop', 'rust', 'android', 'ios', 'native-mobile'];
+const platformNames = ['desktop', 'rust', 'android', 'ios'];
 function choosePlatform(platform) {
   if (!platformNames.includes(platform)) return;
   selectFromGroup(platformButtons, platform, 'data-platform', (key) => {
@@ -162,9 +162,8 @@ if (hero && heroArt && finePointer.matches && !reducedMotion.matches) {
 const releases = [
   { key: 'desktop', owner: 'lokal-music', repo: 'desktop', tag: 'desktop' },
   { key: 'rust', owner: 'lokal-music', repo: 'desktop', tag: 'rust', allowPrerelease: true },
-  { key: 'android', owner: 'lokal-music', repo: 'mobile', tag: 'android' },
-  { key: 'ios', owner: 'lokal-music', repo: 'mobile', tag: 'ios' },
-  { key: 'native-mobile', owner: 'lokal-music', repo: 'mobile', tag: 'native', allowPrerelease: true }
+  { key: 'android', owner: 'lokal-music', repo: 'mobile', tag: 'mobile' },
+  { key: 'ios', owner: 'lokal-music', repo: 'mobile', tag: 'mobile' }
 ];
 
 const assetMatches = {
@@ -177,16 +176,13 @@ const assetMatches = {
   'rust-mac-intel': (name) => /^Lokal-Rust-.+-macos-x64\.zip$/i.test(name),
   'rust-linux': (name) => /^Lokal-Rust-.+-linux-x64\.tar\.gz$/i.test(name),
   android: (name) => /^Lokal-.+-arm64\.apk$/i.test(name),
-  ios: (name) => /^Lokal\.ipa$/i.test(name),
-  'native-android': (name) => /^Lokal-Native-.+-android-arm64\.apk$/i.test(name),
-  'native-ios': (name) => /^Lokal-Native-.+-ios-unsigned\.ipa$/i.test(name)
+  ios: (name) => /^Lokal\.ipa$/i.test(name)
 };
 const releaseAssetKeys = {
   desktop: ['win', 'mac-arm', 'mac-intel', 'linux'],
   rust: ['rust-win', 'rust-mac-arm', 'rust-mac-intel', 'rust-linux'],
   android: ['android'],
-  ios: ['ios'],
-  'native-mobile': ['native-android', 'native-ios']
+  ios: ['ios']
 };
 
 function applyRelease(release, config) {
